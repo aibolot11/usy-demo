@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Барбершоп «Усы»</title>
+<meta name="description" content="Демо-сайт барбершопа «Усы» в Бишкеке: цены, стрижки и онлайн-запись. Сделала студия «Кочкор».">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{color-scheme:light;--blue:#2446b0;--deep:#182f7c;--red:#d22f2f;--white:#fff;--ink:#141a33;--sky:#dfe8ff;--sun:#ffd23f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--blue);color:var(--ink);font:17px/1.5 Golos,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Dela,Golos,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.6vw,62px)}h2{font-size:clamp(28px,4vw,44px)}h3{font-size:20px}
+p{margin:0}img,video{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.in{max-width:1180px;margin:auto;padding-inline:max(16px,3vw)}
+header{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff}
+header .in{display:flex;align-items:center;gap:26px;min-height:68px}
+.logo{font:400 28px/1 Dela,sans-serif;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
+.logo svg{width:46px;height:18px}
+nav{display:flex;gap:22px}nav a{text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border:0;border-radius:10px;background:var(--red);color:#fff;font:700 17px/1.2 Golos,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#b82323}.btn.w{background:#fff;color:var(--blue)}.btn.w:hover{background:var(--sky)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.hero{color:#fff}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:end}
+.hero .t{padding-block:clamp(28px,6vw,84px);align-self:center}
+.hero p{font-size:19px;margin:18px 0 26px;max-width:32em}
+.hero img{width:100%;margin-bottom:-6px}
+.pole{height:30px;background:repeating-linear-gradient(115deg,#fff 0 28px,var(--red) 28px 56px,#fff 56px 84px,var(--deep) 84px 112px);background-size:123.6px 100%;animation:s 5s linear infinite}
+@keyframes s{to{background-position:123.6px 0}}
+section{padding-block:clamp(44px,7vw,88px)}
+.white{background:#fff}.sky{background:var(--sky)}.red{background:var(--red);color:#fff}
+.price{list-style:none;margin:28px 0 0;padding:0}
+.price li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 24px;align-items:center;border-top:2px solid var(--ink);padding:16px 0}
+.price li:last-child{border-bottom:2px solid var(--ink)}
+.price span{display:block;font-size:16px;color:#4a5274}
+.price b{font:400 clamp(22px,3vw,32px)/1 Dela,sans-serif;color:var(--red);white-space:nowrap}
+.pick{min-height:44px;padding:8px 18px;border:2px solid var(--blue);border-radius:10px;background:none;color:var(--blue);font:700 16px Golos,sans-serif;cursor:pointer}
+.pick:hover{background:var(--blue);color:#fff}
+.looks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:28px}
+figure{margin:0}.looks img{width:100%}.looks figcaption{padding:12px 8px 0 0;font-weight:700}
+.film .in{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,6vw,80px);align-items:center}
+.film video{width:100%;border-radius:16px;background:var(--deep)}
+.film p{font-size:19px;margin:16px 0 24px;max-width:34em}
+#zapis{background:var(--sky)}
+.book{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:28px;align-items:start}
+fieldset{border:0;padding:0;margin:0 0 26px}legend{font-weight:700;font-size:18px;padding:0;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:46px;padding:8px 16px;border:2px solid var(--blue);border-radius:10px;background:#fff;color:var(--ink);font:500 16px/1.2 Golos,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--blue);color:#fff}
+.chips button:disabled{border-color:#a9b4d6;color:#6b7597;background:none;text-decoration:line-through;cursor:not-allowed}
+label{display:block;font-weight:700;font-size:18px;margin-bottom:10px}
+input{width:100%;max-width:340px;min-height:50px;padding:10px 14px;border:2px solid var(--blue);border-radius:10px;background:#fff;color:var(--ink);font:17px Golos,sans-serif}
+.tick{background:var(--blue);color:#fff;border-radius:16px;padding:26px;position:sticky;top:92px}
+.tick dl{margin:18px 0;display:grid;gap:10px}.tick dl div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px dashed #8ea3e6;padding-bottom:10px}
+dt{color:#cdd8ff}dd{margin:0;font-weight:700;text-align:right}
+.sum{font:400 38px/1 Dela,sans-serif;margin-bottom:20px}
+.tick .btn{width:100%}.tick .btn+.btn{margin-top:10px}
+#msg{background:#fff;color:var(--ink);border-radius:10px;padding:14px;white-space:pre-line;margin:16px 0;overflow-wrap:anywhere}
+.note{font-size:15px;margin-top:12px;color:#dbe3ff}
+.where{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:26px}
+.where strong{display:block;font:400 24px/1.2 Dela,sans-serif;margin-bottom:6px}
+footer{background:var(--deep);color:#fff;padding-block:28px}
+footer .in{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
+[hidden]{display:none!important}
+@media(max-width:860px){nav{display:none}.book{grid-template-columns:minmax(0,1fr)}.tick{position:static}.looks{grid-template-columns:repeat(6,minmax(0,1fr))}.looks figure{grid-column:span 2}.looks figure:nth-child(n+4){grid-column:span 3;margin-top:16px}.looks figure:nth-child(n+4) img{aspect-ratio:3/2;object-fit:cover}}
+@media(max-width:620px){.hero .in{grid-template-columns:minmax(0,1fr);gap:0}.hero .t{padding-block:28px 4px}.film .in{grid-template-columns:minmax(0,1fr)}.film video{max-width:280px;margin:auto}.where{grid-template-columns:minmax(0,1fr);gap:20px}.price li{grid-template-columns:minmax(0,1fr) auto}.price .pick{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.pole{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<a class="logo" href="#top">Усы <svg viewBox="0 0 132 40" aria-hidden="true"><path fill="#fff" d="M66 14C54 2 40 4 32 12 22 20 10 16 4 2c-6 20 8 36 28 36 16 0 28-6 34-14 6 8 18 14 34 14 20 0 34-16 28-36-6 14-18 18-28 10-8-8-22-10-34 2z"/></svg></a>
+<nav><a href="#ceny">Цены</a><a href="#strizhki">Стрижки</a><a href="#adres">Адрес</a></nav>
+<a class="btn" href="#zapis">Записаться</a>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="in">
+<div class="t"><h1>Стрижём так, что ата не узнает</h1>
+<p>Барбершоп в Бишкеке. Выбери мастера и время сам: без звонков и ожидания ответа в директе.</p>
+<a class="btn w" href="#zapis">Выбрать время</a></div>
+<img src="img/hero0.webp" width="1080" height="960" alt="Усатый барбер с машинкой и подстриженный баран в тёмных очках, с усами и бабочкой">
+</div></div>
+<div class="pole"></div>
+
+<section class="white" id="ceny"><div class="in"><h2>Цены в сомах, без сюрпризов</h2><ul class="price" id="plist"></ul></div></section>
+
+<section class="sky" id="strizhki"><div class="in"><h2>Покажи пальцем, сделаем</h2><div class="looks">
+<figure><img src="img/head0.webp" width="600" height="600" alt="Фейд"><figcaption>Фейд</figcaption></figure>
+<figure><img src="img/head1.webp" width="600" height="600" alt="Классика с усами"><figcaption>Классика и усы</figcaption></figure>
+<figure><img src="img/head2.webp" width="600" height="600" alt="Длинная борода"><figcaption>Большая борода</figcaption></figure>
+<figure><img src="img/head3.webp" width="600" height="600" alt="Кудри и короткая борода"><figcaption>Кудри</figcaption></figure>
+<figure><img src="img/head4.webp" width="600" height="600" alt="Седина и усы"><figcaption>Благородная седина</figcaption></figure>
+</div></div></section>
+
+<section class="red film"><div class="in">
+<video controls playsinline preload="metadata" poster="img/poster.jpg" src="baran.mp4" width="540" height="960"></video>
+<div><h2>Баран уже подстригся</h2><p>Зарос так, что ата его потерял. Записался с телефона, посидел в кресле и вернулся уважаемым человеком.</p><a class="btn w" href="#zapis">Хочу как баран</a></div>
+</div></section>
+
+<section id="zapis"><div class="in"><h2>Запись</h2>
+<div class="book"><div>
+<fieldset><legend>Что делаем</legend><div class="chips" id="c-s"></div></fieldset>
+<fieldset><legend>Мастер</legend><div class="chips" id="c-m"></div></fieldset>
+<fieldset><legend>День</legend><div class="chips" id="c-d"></div></fieldset>
+<fieldset><legend>Время</legend><div class="chips" id="c-t"></div></fieldset>
+<label for="name">Как тебя зовут</label><input id="name" autocomplete="given-name" maxlength="40" placeholder="Например, Азамат">
+</div>
+<div class="tick" aria-live="polite">
+<h3 id="th">Твоя запись</h3><dl id="dl"></dl><div class="sum" id="sum"></div>
+<div id="one"><button class="btn" id="go" type="button">Записаться</button><p class="note" id="err"></p></div>
+<div id="two" hidden><p>Осталось отправить это сообщение барбершопу:</p><p id="msg"></p>
+<a class="btn" id="wa" href="https://wa.me/">Открыть WhatsApp</a><button class="btn w" id="copy" type="button">Скопировать текст</button><button class="btn w" id="back" type="button">Изменить</button></div>
+</div></div></div></section>
+
+<section class="white" id="adres"><div class="in"><h2>Где нас найти</h2><div class="where">
+<div><strong>Бишкек</strong>Здесь будет адрес, ориентир и ссылка на 2ГИС</div>
+<div><strong>10:00–21:00</strong>Каждый день, последняя запись в 20:00</div>
+<div><strong>WhatsApp</strong>Здесь будет номер барбершопа, запись придёт прямо туда</div>
+</div></div></section>
+</main>
+<footer><div class="in"><span>Демо-сайт: барбершоп, цены, имена и свободное время для примера.</span><span>Сделала студия «Кочкор», Бишкек</span></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const S=[['Стрижка',800,'Машинка и ножницы, мытьё, укладка','1 час'],['Борода',500,'Форма, контур, горячее полотенце','30 минут'],['Стрижка и борода',1200,'Всё вместе, выгоднее на 100 сом','1,5 часа'],['Детская',600,'До 12 лет, мультики включим','40 минут']];
+const M=['Любой','Бакыт','Тимур','Эрлан'];
+const wd=['вс','пн','вт','ср','чт','пт','сб'],mo=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const H=[10,11,12,13,14,15,16,17,18,19,20];
+const days=()=>{const n=new Date(),a=[];for(let i=n.getHours()>=20?1:0;a.length<6;i++)a.push(new Date(n.getFullYear(),n.getMonth(),n.getDate()+i));return a};
+const D=days(),key=d=>d.getMonth()*31+d.getDate();
+const today=d=>d.toDateString()===new Date().toDateString();
+// sample availability, always the same for a given day and master
+const busy=(d,m,h)=>today(D[d])&&h<=new Date().getHours()||(key(D[d])*7+m*5+h*3)%4===0;
+const free=(d,m)=>H.filter(h=>!busy(d,m,h));
+let st={s:0,m:0,d:0,t:null,name:'',done:false};
+const dn=d=>(today(d)?'сегодня':wd[d.getDay()])+', '+d.getDate()+' '+mo[d.getMonth()];
+const hh=h=>h+':00';
+$('plist').innerHTML=S.map((s,i)=>`<li><div><h3>${s[0]}</h3><span>${s[2]}, ${s[3]}</span></div><b>${s[1]} сом</b><button class="pick" type="button" data-i="${i}">Выбрать</button></li>`).join('');
+const chips=(id,a,cur,off)=>{$(id).innerHTML=a.map((x,i)=>`<button type="button" data-v="${i}" aria-pressed="${i===cur}"${off&&off(i)?' disabled':''}>${x}</button>`).join('')};
+const text=()=>`Салам! Хочу записаться: ${S[st.s][0].toLowerCase()}, ${dn(D[st.d])}, ${hh(st.t)}.\nМастер: ${st.m?M[st.m]:'любой'}.\nМеня зовут ${st.name.trim()}.`;
+const draw=()=>{
+  if(st.t!==null&&busy(st.d,st.m,st.t))st.t=null;
+  if(st.t===null)st.done=false;
+  chips('c-s',S.map(s=>s[0]),st.s);chips('c-m',M,st.m);chips('c-d',D.map(dn),st.d,i=>!free(i,st.m).length);
+  chips('c-t',H.map(hh),H.indexOf(st.t),i=>busy(st.d,st.m,H[i]));
+  $('dl').innerHTML=[['Услуга',S[st.s][0]],['Мастер',M[st.m]],['День',dn(D[st.d])],['Время',st.t===null?'выбери':hh(st.t)]].map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');
+  $('sum').textContent=S[st.s][1]+' сом';
+  $('one').hidden=st.done;$('two').hidden=!st.done;$('th').textContent=st.done?'Почти готово':'Твоя запись';
+  if(st.done){$('msg').textContent=text();$('wa').href='https://wa.me/?text='+encodeURIComponent(text())}
+};
+const on=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=+b.dataset.v;f(v);$('err').textContent='';draw();$(id).querySelector(`[data-v="${v}"]`)?.focus()});
+on('c-s',i=>st.s=i);on('c-m',i=>st.m=i);on('c-d',i=>st.d=i);on('c-t',i=>st.t=H[i]);
+$('plist').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.s=+b.dataset.i;draw();$('zapis').scrollIntoView()}});
+$('name').addEventListener('input',e=>{st.name=e.target.value;$('err').textContent='';if(st.done){if(!st.name.trim())st.done=false;draw()}});
+$('go').addEventListener('click',()=>{if(st.t===null){$('err').textContent='Выбери время, и всё.';$('c-t').querySelector('button:not(:disabled)')?.focus();return}
+  if(!st.name.trim()){$('err').textContent='Напиши имя, чтобы мастер знал, кого ждать.';$('name').focus();return}st.done=true;draw()});
+$('back').addEventListener('click',()=>{st.done=false;draw()});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text());$('copy').textContent='Скопировано'}catch{$('copy').textContent='Выдели текст и скопируй'}setTimeout(()=>$('copy').textContent='Скопировать текст',2000)});
+const start=d=>{if(d&&d.st){st={...st,...d.st};if(!S[st.s])st.s=0;if(!M[st.m])st.m=0;if(!D[st.d])st.d=0;$('name').value=st.name}
+  if(!free(st.d,st.m).length)st.d=1;if(st.t===null&&!(d&&d.st))st.t=free(st.d,st.m).find(h=>h>=15)??free(st.d,st.m)[0]??null;draw()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({st}));
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
