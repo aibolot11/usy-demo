@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>«Вторая чашка», кофе по-кыргызски</title><meta name="description" content="Демо-сайт кофейни с кыргызским узором, меню и заказом через WhatsApp."><meta name="theme-color" content="#c3161c">
+<link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../app.css">
+<style>
+:root{--bg:#fff;--sheet:#fff;--ink:#111;--mut:#5c5c5c;--card:#f1f1f1;--hov:#dedede;--dark:#111;--main:#c3161c;--acc:#c3161c;--onacc:#fff;--orn2:#111;--line:#d0d0d0;--focus:#1769c4;--r:0px;--ri:0px;--rs:0px;--pad:0px}
+.he{background:var(--main);color:#fff;display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+.kv{display:grid;grid-template-columns:repeat(4,1fr);order:2}
+.t{aspect-ratio:1;perspective:700px;display:block;width:100%}
+.t:focus-visible{z-index:1;outline-offset:-4px;outline-color:#fff}
+.t i{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.4,0,.2,1)}
+.t.on i{transform:rotateY(180deg)}
+.t svg,.t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.t img{transform:rotateY(180deg)}
+.tx{padding:40px clamp(20px,5vw,72px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.tx .nb{white-space:nowrap;font-size:inherit;margin:0}
+.tx>span{font-weight:800;font-size:19px;margin-bottom:auto}
+.tx h1{font-size:clamp(40px,5vw,76px)}
+.tx p{font-size:18px;margin:18px 0 26px;max-width:25em}
+.tx a{background:#111;color:#fff;font-weight:700;font-size:18px;text-decoration:none;padding:17px 34px;margin-bottom:auto}.tx a:hover{background:#000}
+#menu{padding-top:60px}#menu h2{margin-bottom:20px}
+.bt{padding-right:0;padding-bottom:0}.it b,.it small{padding-left:12px}.bt{padding-left:12px}.pl,.q button{width:48px;height:48px}
+.it .ph{border-bottom:4px solid #111}
+@media(max-width:800px){.he{grid-template-columns:1fr}.kv{grid-template-columns:repeat(3,1fr);order:0}.t:nth-child(n+10){display:none}.tx{padding:28px 20px 30px}.tx>span{margin-bottom:14px}.tx p{margin:14px 0 22px}.tx a{width:100%;text-align:center}}
+@media(prefers-reduced-motion:reduce){.t i{transition:none}}
+</style></head><body data-p="../">
+<header class="he"><div class="kv" id="kv" role="group" aria-label="Шырдак: нажмите на клетку, она перевернётся"></div><div class="tx"><span>Вторая чашка</span><h1>Кофе <span class="nb">по-кыргызски</span></h1><p>Капучино, боорсоки с каймаком и место, где вас узнают со второго раза.</p><a href="#menu">Выбрать</a></div></header>
+<main class="in" id="menu"><h2>Меню</h2><div class="ch" id="tabs"></div><div class="gr" id="gr"></div><p class="no" id="no" hidden></p></main>
+<section class="in wh"><img src="../img/place.webp" width="1100" height="880" loading="lazy" alt="Зал кофейни с барной стойкой"><div><h2>Можно и остаться</h2><p>Каждый день с 8:00 до 22:00. Бишкек, здесь будет ваша улица и карта.</p></div></section>
+<footer><div class="in"><span>Демо-сайт: кофейня выдуманная, цены для примера.</span><a href="https://instagram.com/kochkor.studio">Студия «Кочкор», Бишкек</a></div></footer>
+<script src="../app.js"></script>
+<script>
+{const R='#c3161c',B='#111',L='#fff',K=$('kv'),m=matchMedia('(max-width:800px)'),G=[[0,R,L],[1,B,R],[0,L,B],[2,L,R],[0,B,L],[1,R,B],[0,B,L],[2,L,B],[1,R,L],[0,L,R],[1,B,L],[0,R,B],[2,B,R],[0,L,B],[1,L,R],[0,B,R]],F=['icelatte','cappuccino','croissant','americano','cappuccino','cheesecake','latte','donut','filter','cake','icecoffee','croissant','latte','cheesecake','americano','icelatte'];
+K.innerHTML=G.map((g,i)=>`<button class="t" aria-label="Клетка ${i+1}"><i>${orn(...g)}<img src="../img/${F[i]}.webp" alt=""></i></button>`).join('');
+const t=[...K.children];K.addEventListener('click',e=>e.target.closest('.t')?.classList.toggle('on'));
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;if(calm)t[4].classList.add('on');else{setTimeout(()=>t[4].classList.add('on'),700);let k=0;const S=[1,8,3,5,6,2,7,0];
+setInterval(()=>{if(scrollY>innerHeight||document.hidden)return;const n=S[k%8]+(m.matches?0:[0,7][(k>>3)%2]),o=t.filter(x=>x.classList.contains('on'));if(o.length>2)o[k%o.length].classList.remove('on');t[n].classList.toggle('on');k++},1500)}}
+</script></body></html>
